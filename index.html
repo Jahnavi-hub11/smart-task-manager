@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Smart Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <h2>📝 Smart Task Manager</h2>
+
+    <!-- LOGIN -->
+    <div id="auth">
+      <input type="text" id="username" placeholder="Enter username">
+      <button onclick="login()">Login</button>
+    </div>
+
+    <!-- TODO -->
+    <div id="todoSection" style="display:none;">
+
+      <h3 id="welcome"></h3>
+
+      <div class="input-row">
+  <input type="text" id="taskInput" placeholder="Enter task">
+  <select id="priority">
+    <option value="High">🔥 High</option>
+    <option value="Medium">⚡ Medium</option>
+    <option value="Low">🟢 Low</option>
+  </select>
+  <input type="date" id="dueDate">
+</div>
+      <button onclick="addTask()">Add</button>
+
+      <br><br>
+
+      <input type="text" id="search" placeholder="Search..." onkeyup="loadTasks()">
+
+      <br><br>
+
+      <div class="filter-buttons">
+  <button onclick="filterTasks('all')">All</button>
+  <button onclick="filterTasks('completed')">Completed</button>
+  <button onclick="filterTasks('pending')">Pending</button>
+</div>
+
+      <p>Total Tasks: <span id="count">0</span></p>
+
+      <ul id="taskList"></ul>
+
+      <button onclick="logout()">Logout</button>
+
+    </div>
+
+  </div>
+  <div class="background-blobs">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
